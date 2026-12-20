@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Life</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: "Times New Roman", Georgia, serif;
+    color: #222;
+    background: #fff;
+  }
+
+  /* Header */
+  header {
+    background: #14582d;
+    color: #fff;
+    padding: 12px 12px 6px;
+    margin-bottom: 12px;
+  }
+  header h1 { margin: 0; font-size: 28px; }
+  header p { margin: 14px 0 0; font-size: 12px; }
+
+  /* Navigation */
+  nav {
+    background: #d3f0dc;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  nav a {
+    color: #222;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 22px;
+  }
+  nav a:hover { text-decoration: underline; }
+
+  /* Page wrapper */
+  .wrapper {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  section, aside {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px;
+  }
+  h2 { font-size: 17px; margin: 4px 0 12px; }
+  h3 { font-size: 16px; margin: 4px 0 8px; }
+
+  /* Articles */
+  article {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+  }
+  article h3 { font-family: "Courier New", monospace; font-size: 15px; }
+  article p { margin: 4px 0; }
+  .article-flex { display: flex; gap: 12px; align-items: center; }
+  .article-flex img { width: 130px; height: 100px; object-fit: cover; flex-shrink: 0; }
+
+  /* Sidebar */
+  aside h2 { font-size: 15px; }
+  aside ul { margin: 0; padding-left: 20px; font-size: 12px; }
+  aside li { margin-bottom: 10px; }
+  aside hr { border: 0; border-top: 1px solid #aaa; margin: 10px 0; }
+  aside p { font-size: 11px; margin: 6px 0; }
+
+  /* Media */
+  .podcast {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .podcast span { font-weight: bold; font-size: 12px; }
+  .podcast audio { flex: 1; max-width: 100%; }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px;
+  }
+  figure h3 { font-size: 15px; }
+  figure iframe {
+    width: 100%;
+    height: 120px;
+    border: 0;
+    display: block;
+  }
+  figcaption {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #555;
+    margin-top: 8px;
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .top, .media-grid { grid-template-columns: 1fr; }
+    .article-flex { flex-direction: column; align-items: flex-start; }
+    .podcast { flex-direction: column; align-items: flex-start; }
+    .podcast audio { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Campus Life</h1>
+  <p>News, events &amp; student stories</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#news">News</a>
+  <a href="#media">Media</a>
+  <a href="#events">Events</a>
+</nav>
+
+<div class="wrapper" id="home">
+
+  <div class="top">
+    <!-- Latest news -->
+    <section id="news">
+      <h2>Latest Campus News</h2>
+
+      <article>
+        <div class="article-flex">
+          <!-- Replace src with your own image, e.g. campus.jpg -->
+          <img alt="Campus building"
+               src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='100'><rect width='130' height='100' fill='%23dbe9ea'/><circle cx='95' cy='20' r='8' fill='%23f0c47a'/><rect x='15' y='45' width='85' height='38' fill='%2370a0a0'/><rect x='22' y='52' width='14' height='9' fill='%23fff'/><rect x='44' y='52' width='14' height='9' fill='%23fff'/><rect x='66' y='52' width='14' height='9' fill='%23fff'/><rect x='5' y='83' width='120' height='12' fill='%23b7d4c0'/></svg>">
+          <div>
+            <h3>Welcome to Campus</h3>
+            <p>Discover student clubs, activities and campus life.</p>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <h3>Student Club Fair</h3>
+        <p>Meet new friends &amp; explore your interests.</p>
+      </article>
+    </section>
+
+    <!-- Events -->
+    <aside id="events">
+      <h2>Upcoming Events</h2>
+      <ul>
+        <li>Club Fair</li>
+        <li>Sports Day</li>
+        <li>Coding Workshop</li>
+      </ul>
+      <hr>
+      <p><strong>All events free</strong></p>
+      <p>for students.</p>
+    </aside>
+  </div>
+
+  <!-- Media -->
+  <section id="media">
+    <h2>Campus Media</h2>
+
+    <div class="podcast">
+      <span>Campus podcast</span>
+      <!-- Put your audio file next to this HTML file -->
+      <audio controls>
+        <source src="podcast.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <div class="media-grid">
+      <figure>
+        <h3>Campus tour</h3>
+        <!-- Replace VIDEO_ID with your YouTube video ID -->
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID"
+                title="Campus tour video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        <figcaption>Embedded video with controls</figcaption>
+      </figure>
+
+      <figure>
+        <h3>Campus location</h3>
+        <iframe src="https://maps.google.com/maps?q=Shikshyalaya%20College&amp;output=embed"
+                title="Campus location map"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <figcaption>Embedded map, not a YouTube video</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
