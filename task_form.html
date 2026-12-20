@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Task Form</title>
+<style>
+  :root {
+    --navy: #14213d;
+    --blue: #0a1a3d;
+    --green: #518363;
+    --red: #481d1d;
+    --border: #cbd5e1;
+    --muted: #64748b;
+    --bg: #1b56de;
+    --section-bg: #ffffff;
+    --tag-bg: #dbe7fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 12px;
+    background: var(--bg);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--navy);
+  }
+  .card {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #f8faff;
+    border-radius: 14px;
+    padding: 24px 22px 28px;
+    box-shadow: 0 6px 24px rgba(20, 33, 61, .12);
+  }
+  header { text-align: center; margin-bottom: 18px; }
+  header h1 { margin: 0; font-size: 28px; }
+  header .tag {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 14px;
+    background: var(--tag-bg);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  fieldset {
+    position: relative;
+    margin: 26px 0 0;
+    padding: 22px 16px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--section-bg);
+  }
+  legend {
+    padding: 4px 14px;
+    background: var(--tag-bg);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 6px 14px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+  .row > label, .row > .label {
+    font-weight: 700;
+    font-size: 14px;
+    padding-top: 8px;
+  }
+  .req { color: var(--red); }
+
+  input[type=text], input[type=password], input[type=email],
+  input[type=number], input[type=tel], input[type=url],
+  input[type=date], input[type=file], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus, button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .hint.ok { color: var(--green); }
+  .hint.bad { color: var(--red); }
+
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 40px; }
+  .pw-toggle {
+    position: absolute; right: 6px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: 0; cursor: pointer; font-size: 16px;
+  }
+
+  .options { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 8px; }
+  .options label { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+
+  .hidden-display {
+    background: #e9e5fb;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  .hidden-display b { color: #4338ca; }
+
+  .range-wrap { display: flex; align-items: center; gap: 14px; padding-top: 6px; }
+  .range-wrap input[type=range] { flex: 1; accent-color: var(--blue); }
+  #rangeValue {
+    min-width: 58px; text-align: center;
+    background: var(--tag-bg); border-radius: 999px;
+    padding: 4px 10px; font-weight: 700; font-size: 14px;
+  }
+
+  .color-wrap { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+  input[type=color] { width: 60px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 5px; }
+
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 6px 0 10px; }
+  .btn {
+    min-width: 150px; padding: 10px 18px;
+    border: 0; border-radius: 5px;
+    color: #fff; font-weight: 600; font-size: 15px;
+    cursor: pointer;
+  }
+  .btn.submit { background: var(--green); }
+  .btn.reset { background: var(--red); }
+  .btn.plain { background: var(--blue); }
+  .btn:hover { filter: brightness(1.1); }
+
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; }
+    .row > label, .row > .label { padding-top: 0; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <h1>🎓 Student Task Form</h1>
+  </header>
+
+  <form id="studentForm" action="#" method="post" enctype="multipart/form-data" novalidate>
+
+    <!-- BASIC INPUTS -->
+    <fieldset>
+      <legend>📋 Basic Inputs</legend>
+
+      <div class="row">
+        <label for="fullname">👤 Full Name <span class="req">*</span></label>
+        <div>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+          <div class="hint">Required.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="password">Password <span class="req">*</span></label>
+        <div>
+          <div class="pw-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter a secure password" minlength="6" required>
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">👁</button>
+          </div>
+          <div class="hint">Required. Use at least 6 characters.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <div>
+          <input type="email" id="email" name="email" placeholder="example@email.com" required>
+          <div class="hint" id="emailHint">Enter a valid email address (e.g., example@email.com).</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="age"># Age</label>
+        <div>
+          <input type="number" id="age" name="age" placeholder="Enter your age" min="1" max="120">
+          <div class="hint">Enter a number (e.g., 15, 20, 30).</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="phone"> Phone Number</label>
+        <div>
+          <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" pattern="^\+?[0-9\s\-]{7,15}$">
+          <div class="hint">Enter a valid phone number (e.g., +977 98XXXXXXXX).</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="portfolio"> Portfolio URL</label>
+        <div>
+          <input type="url" id="portfolio" name="portfolio" placeholder="https://yourwebsite.com">
+          <div class="hint" id="urlHint">URL must start with https:// (e.g., https://yourwebsite.com).</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ADVANCED FORM ELEMENTS -->
+    <fieldset>
+      <legend> Advanced Form Elements</legend>
+
+      <div class="row">
+        <span class="label">👥 Gender</span>
+        <div class="options">
+          <label><input type="radio" name="gender" value="male" checked> Male</label>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="other"> Other</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="label">✅ Skills</span>
+        <div>
+          <div class="options">
+            <label><input type="checkbox" name="skills" value="html"> HTML</label>
+            <label><input type="checkbox" name="skills" value="css"> CSS</label>
+            <label><input type="checkbox" name="skills" value="javascript"> JavaScript</label>
+          </div>
+          <div class="hint">You can select one or more skills.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="level">🎓 Course Level</label>
+        <select id="level" name="level">
+          <option value="beginner" selected>Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="about">📝 About You</label>
+        <div>
+          <textarea id="about" name="about" placeholder="Write a short introduction"></textarea>
+          <div class="hint">Write 2–4 sentences about yourself (e.g., your interest, goals, etc.).</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="assignment">📤 Upload Assignment</label>
+        <div>
+          <input type="file" id="assignment" name="assignment" accept=".html,.pdf,.zip">
+          <div class="hint">Upload your assignment file (e.g., .html, .pdf, .zip).</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="label">&lt;/&gt; Hidden Input</span>
+        <div>
+          <input type="hidden" name="assignment_id" value="HTML-D4D5">
+          <div class="hidden-display">Hidden input: assignment_id = <b>HTML-D4D5</b></div>
+          <div class="hint">This value is sent with the form using a hidden input.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="date">📅 Date of Submission</label>
+        <input type="date" id="date" name="submission_date">
+      </div>
+
+      <div class="row">
+        <label for="satisfaction"> Satisfaction Level</label>
+        <div>
+          <div class="range-wrap">
+            <input type="range" id="satisfaction" name="satisfaction" min="1" max="10" value="7">
+            <span id="rangeValue">7 / 10</span>
+          </div>
+          <div class="hint">Rate your satisfaction from 1 (lowest) to 10 (highest).</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="color"> Favorite Theme Color</label>
+        <div class="color-wrap">
+          <input type="color" id="color" name="theme_color" value="#6d3df0">
+          <span class="hint">(Choose a color you like for a website theme.)</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- FORM BUTTONS -->
+    <fieldset>
+      <legend> Form Buttons</legend>
+      <div class="buttons">
+        <button type="submit" class="btn submit">✈ Submit</button>
+        <button type="reset" class="btn reset">⟳ Reset</button>
+        <button type="button" class="btn plain" id="plainBtn">🖱 Button</button>
+      </div>
+    </fieldset>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('studentForm');
+  const pw = document.getElementById('password');
+  const range = document.getElementById('satisfaction');
+  const rangeValue = document.getElementById('rangeValue');
+  const email = document.getElementById('email');
+  const emailHint = document.getElementById('emailHint');
+  const url = document.getElementById('portfolio');
+  const urlHint = document.getElementById('urlHint');
+
+  // Show / hide password
+  document.getElementById('pwToggle').addEventListener('click', () => {
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  });
+
+  // Range label
+  range.addEventListener('input', () => {
+    rangeValue.textContent = range.value + ' / 10';
+  });
+
+  // Live validation hints
+  function setHint(el, ok, text) {
+    el.className = 'hint ' + (ok ? 'ok' : 'bad');
+    el.textContent = (ok ? '✔ ' : '✖ ') + text;
+  }
+  email.addEventListener('input', () => {
+    if (!email.value) { emailHint.className = 'hint'; emailHint.textContent = 'Enter a valid email address (e.g., example@email.com).'; return; }
+    setHint(emailHint, email.checkValidity(), email.checkValidity() ? 'Valid email address.' : 'Enter a valid email address.');
+  });
+  url.addEventListener('input', () => {
+    if (!url.value) { urlHint.className = 'hint'; urlHint.textContent = 'URL must start with https:// (e.g., https://yourwebsite.com).'; return; }
+    const ok = /^https:\/\/.+\..+/.test(url.value);
+    setHint(urlHint, ok, ok ? 'Valid URL.' : 'URL must start with https://');
+  });
+
+  // Submit
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form));
+    console.log('Form data:', data);
+    alert('Form submitted successfully!');
+  });
+
+  // Reset
+  form.addEventListener('reset', () => {
+    rangeValue.textContent = '7 / 10';
+    emailHint.className = urlHint.className = 'hint';
+  });
+
+  document.getElementById('plainBtn').addEventListener('click', () => {
+    alert('This is a normal button (type="button"). It does not submit the form.');
+  });
+</script>
+</body>
+</html>
